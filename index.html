@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffcce0 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #d8437b;
+            text-align: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 100, 150, 0.2);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .page {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1, h2 {
+            margin-bottom: 10px;
+            color: #d8437b;
+        }
+        p {
+            color: #a8587b;
+            margin-bottom: 20px;
+        }
+        .emoji-art {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        .btn {
+            background-color: #ff6b9e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 158, 0.4);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background-color: #ff4785;
+            transform: translateY(-2px);
+        }
+        input[type="password"] {
+            font-size: 24px;
+            letter-spacing: 10px;
+            padding: 10px;
+            width: 80%;
+            text-align: center;
+            border: 2px solid #ffb3c6;
+            border-radius: 10px;
+            outline: none;
+            color: #d8437b;
+            margin-bottom: 10px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .menu-item {
+            background: white;
+            padding: 20px 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(255, 100, 150, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #d8437b;
+        }
+        .menu-item:hover {
+            transform: scale(1.05);
+            background: #ffe6f2;
+        }
+        .menu-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="page-1" class="page active">
+        <h2>ทำเว็บให้แฟน<br>วันครบรอบ</h2>
+        <div class="emoji-art">🎁</div>
+        <p>ของขวัญมาส่งแล้ว !</p>
+        <button class="btn" onclick="goToPage('page-2')">เปิดกล่อง</button>
+    </div>
+
+    <div id="page-2" class="page">
+        <h2>กรอกรหัสผ่าน</h2>
+        <p>คำใบ้: วันครบรอบ (เช่น 123456)</p>
+        <input type="password" id="password" maxlength="6" placeholder="------">
+        <p id="error-msg" style="color: red; display: none; font-size: 14px;">รหัสไม่ถูกต้อง ลองใหม่นะ!</p>
+        <button class="btn" onclick="checkPassword()">ยืนยัน</button>
+    </div>
+
+    <div id="page-3" class="page">
+        <h2>รับดอกไม้ !</h2>
+        <div class="emoji-art">💐</div>
+        <p>เก่งมาก ! ดอกไม้สำหรับคนน่ารัก</p>
+        <button class="btn" onclick="goToPage('page-4')">รับดอกไม้</button>
+    </div>
+
+    <div id="page-4" class="page">
+        <h2>เลือกเมนู</h2>
+        <div class="menu-grid">
+            <div class="menu-item" onclick="goToPage('page-time')">
+                <div class="menu-icon">🍒</div>
+                คบกันมานาน<br>เท่าไหร่แล้วนะ
+            </div>
+            <div class="menu-item" onclick="goToPage('page-letter')">
+                <div class="menu-icon">💌</div>
+                จดหมาย<br>ถึงคนน่ารัก
+            </div>
+            <div class="menu-item" onclick="goToPage('page-quiz')">
+                <div class="menu-icon">🍧</div>
+                เรารู้ใจกัน<br>มากแค่ไหน
+            </div>
+            <div class="menu-item" onclick="goToPage('page-memory')">
+                <div class="menu-icon">📸</div>
+                ความทรงจำ
+            </div>
+        </div>
+    </div>
+
+    <div id="page-time" class="page">
+        <h2>ตั้งแต่วันแรกที่คบกัน</h2>
+        <div class="emoji-art">👩‍❤️‍👨</div>
+        <h1 id="timer-days">0 วัน</h1>
+        <p>ที่เรารักกัน...</p>
+        <button class="btn" onclick="goToPage('page-4')">ย้อนกลับ</button>
+    </div>
+
+    <div id="page-letter" class="page">
+        <h2>Happy Anniversary</h2>
+        <div class="emoji-art">📝</div>
+        <p style="text-align: left; background: white; padding: 15px; border-radius: 10px; font-size: 14px;">
+            ครบรอบ 1 ปีของเราแล้วนะ<br>
+            ขอบคุณที่อยู่ข้างกันเสมอทั้งวันที่ดีและวันที่ยาก<br>
+            ขอบคุณที่เข้ามาเติมเต็มชีวิตให้มีความสุขขึ้นทุกวัน<br>
+            รักเธอมากๆ นะ ❤️
+        </p>
+        <button class="btn" onclick="goToPage('page-4')">ปิด</button>
+    </div>
+
+    <div id="page-quiz" class="page">
+        <h2>เดทแรกของเราไปที่ไหน?</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px;">
+            <button class="btn" style="background: white; color: #d8437b;" onclick="alert('ผิดนะ!')">คาเฟ่</button>
+            <button class="btn" style="background: white; color: #d8437b;" onclick="alert('ผิดนะ!')">สวนสาธารณะ</button>
+            <button class="btn" style="background: white; color: #d8437b;" onclick="alert('ถูกต้อง! เก่งมากกก')">ดูหนัง</button>
+        </div>
+        <br>
+        <button class="btn" onclick="goToPage('page-4')">ย้อนกลับ</button>
+    </div>
+
+    <div id="page-memory" class="page">
+        <h2>ความทรงจำ</h2>
+        <div style="background: white; padding: 10px; border-radius: 10px; margin-bottom: 10px;">
+            <div style="font-size: 50px;">🏖️</div>
+            <p style="font-size: 14px; margin: 5px 0;">ทริปทะเลครั้งแรกของเรา</p>
+        </div>
+        <button class="btn" onclick="goToPage('page-4')">ย้อนกลับ</button>
+    </div>
+
+</div>
+
+<script>
+    // ฟังก์ชันเปลี่ยนหน้า
+    function goToPage(pageId) {
+        // ซ่อนทุกหน้า
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        // โชว์หน้าที่ต้องการ
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    // ฟังก์ชันเช็ครหัสผ่าน
+    function checkPassword() {
+        const pass = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-msg');
+        
+        // ตั้งรหัสผ่านที่นี่ (ตัวอย่างคือ 123456)
+        if(pass === "123456") {
+            errorMsg.style.display = "none";
+            goToPage('page-3'); // ไปหน้ารับดอกไม้
+        } else {
+            errorMsg.style.display = "block";
+        }
+    }
+
+    // คำนวณวันครบรอบ (หน้าแรกที่คบกัน)
+    // เปลี่ยนวันที่ตรงนี้ 'YYYY-MM-DD'
+    const anniversaryDate = new Date('2023-08-01'); 
+    
+    function updateTimer() {
+        const now = new Date();
+        const diffTime = Math.abs(now - anniversaryDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+        document.getElementById('timer-days').innerText = diffDays + " วัน";
+    }
+    
+    // เรียกใช้คำนวณวัน
+    updateTimer();
+</script>
+
+</body>
+</html>
